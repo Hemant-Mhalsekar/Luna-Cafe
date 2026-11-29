@@ -92,6 +92,56 @@ export function ReservationTable({ query, emptyText, showDate = true }: { query:
     <>
       <QueryBlock query={query} empty={emptyText}>
         {(items) => (
+          <>
+          {/* Phones: one card per booking. */}
+          <ul className="space-y-3 md:hidden">
+            {items.map((r) => {
+              const cancelled = r.status === 'cancelled';
+              return (
+                <li key={r._id}>
+                  <Card className={cn('p-4', cancelled && 'text-muted')}>
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="font-mono text-lg font-semibold">
+                          {`${r.slotId.slice(0, 2)}:${r.slotId.slice(2)}`}
+                          {showDate && <span className="block font-sans text-sm font-semibold text-forest">{formatDate(r.date)}</span>}
+                        </p>
+                        <p className={cn('mt-1 font-semibold', cancelled && 'line-through')}>{r.name}</p>
+                      </div>
+                      {cancelled ? (
+                        <Tag className="bg-cream-deep text-muted">Cancelled</Tag>
+                      ) : (
+                        <Button variant="secondary" className="shrink-0 px-4 py-2 text-sm" onClick={() => setTarget(r)} aria-label={`Cancel booking for ${r.name}`}>
+                          Cancel
+                        </Button>
+                      )}
+                    </div>
+                    <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                      <dt className="font-semibold">Party</dt>
+                      <dd>{r.partySize}</dd>
+                      <dt className="font-semibold">Table</dt>
+                      <dd>{r.tableId ? `No. ${r.tableId.number}` : '–'}</dd>
+                      <dt className="font-semibold">Game</dt>
+                      <dd>{r.gameId?.name ?? '–'}</dd>
+                      <dt className="font-semibold">Code</dt>
+                      <dd className="font-mono">{r.referenceCode}</dd>
+                      <dt className="font-semibold">Booked</dt>
+                      <dd className="text-forest">{bookedAt(r.createdAt)}</dd>
+                    </dl>
+                    <div className="mt-3 flex flex-wrap gap-2 text-sm">
+                      <a href={`tel:${r.phone.replace(/\s/g, '')}`} className="inline-flex min-h-10 items-center rounded-full border border-outline-strong/50 px-4 font-semibold">
+                        Call {r.phone}
+                      </a>
+                      <a href={`mailto:${r.email}`} className="inline-flex min-h-10 items-center rounded-full border border-outline-strong/50 px-4 font-semibold">
+                        Email
+                      </a>
+                    </div>
+                  </Card>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="max-md:hidden">
           <TableCard>
             <thead className="border-b border-outline/60">
               <tr>
@@ -143,6 +193,8 @@ export function ReservationTable({ query, emptyText, showDate = true }: { query:
               })}
             </tbody>
           </TableCard>
+          </div>
+          </>
         )}
       </QueryBlock>
       <ConfirmDialog

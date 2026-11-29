@@ -79,7 +79,7 @@ function Hero() {
           {/* CSS animation, not Motion: the headline paints at once, without waiting for any JavaScript. */}
           <div className="hero-rise">
             <Eyebrow className="page-eyebrow text-forest">Specialty coffee · Panaji</Eyebrow>
-            <h1 id="hero-title" className="text-[2.75rem] leading-[1.05] sm:text-6xl lg:text-7xl">
+            <h1 id="hero-title" className="text-[clamp(2.3rem,11.5vw,2.75rem)] leading-[1.05] sm:text-6xl lg:text-7xl">
               <SplitText text="Coffee first." step={35} />
               <span className="block text-forest">
                 <SplitText text="Then game on?" delay={420} step={35} />
@@ -211,7 +211,7 @@ export function Home() {
               Signature drinks
             </h2>
           </div>
-          <Link to="/menu" className="link-draw font-semibold">
+          <Link to="/menu" className="link-draw inline-block py-2 font-semibold">
             Full menu
           </Link>
         </Reveal>

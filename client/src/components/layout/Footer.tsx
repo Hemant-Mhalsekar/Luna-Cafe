@@ -21,16 +21,16 @@ export function Footer() {
 
           <div>
             <h2 className="text-lg">Explore</h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 sm:block sm:space-y-2">
               {NAV_LINKS.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="link-draw text-cream/85 transition-[color,padding] duration-300 hover:pl-2 hover:text-cream">
+                  <Link to={l.to} className="link-draw inline-block py-2 text-cream/85 transition-[color,padding] duration-300 hover:pl-2 hover:text-cream sm:py-0">
                     {l.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/book" className="link-draw text-cream/85 transition-[color,padding] duration-300 hover:pl-2 hover:text-cream">
+                <Link to="/book" className="link-draw inline-block py-2 text-cream/85 transition-[color,padding] duration-300 hover:pl-2 hover:text-cream sm:py-0">
                   Book a table
                 </Link>
               </li>

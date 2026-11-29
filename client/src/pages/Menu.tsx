@@ -56,7 +56,12 @@ export function Menu() {
 
       <div className="container-page pb-20">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="tablist" aria-label="Menu categories" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+          {/* On phones the tabs scroll sideways edge to edge, with a fade hinting there is more. */}
+          <div
+            role="tablist"
+            aria-label="Menu categories"
+            className="no-scrollbar -mx-6 flex snap-x gap-2 overflow-x-auto px-6 pb-1 max-sm:[mask-image:linear-gradient(to_right,transparent,black_1.5rem,black_calc(100%-2.5rem),transparent)] lg:mx-0 lg:px-0"
+          >
             {CATEGORIES.map((c) => (
               <button
                 key={c}
@@ -69,7 +74,7 @@ export function Menu() {
                 onClick={() => setCategory(c)}
                 onKeyDown={onTabKey}
                 className={cn(
-                  'shrink-0 rounded-full px-5 py-2.5 font-semibold transition-colors',
+                  'min-h-11 shrink-0 snap-start rounded-full px-5 py-2.5 font-semibold transition-colors',
                   c === category ? 'bg-forest-dark text-cream' : 'bg-card text-forest-dark hover:bg-sage-soft',
                 )}
               >
@@ -77,7 +82,7 @@ export function Menu() {
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2" role="group" aria-label="Dietary filters">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Dietary filters">
             <span className="text-sm font-semibold">Only show:</span>
             {DIETARY.map((d) => (
               <Chip
@@ -98,7 +103,7 @@ export function Menu() {
             <p className="rounded-card bg-card p-6 text-forest">Nothing here matches those filters yet. Try another category.</p>
           )}
           {featured.length > 0 && (
-            <ul key={`f-${category}-${dietary.join()}`} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul key={`f-${category}-${dietary.join()}`} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((item, i) => (
                 <li
                   key={item._id}
@@ -148,10 +153,11 @@ export function Menu() {
                   More {CATEGORY_LABEL[category].toLowerCase()}
                 </h2>
               )}
-              <ul key={`o-${category}-${dietary.join()}`} className="grid gap-3 md:grid-cols-2">
+              <ul key={`o-${category}-${dietary.join()}`} className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {others.map((item, i) => (
                   <m.li
                     key={item._id}
+                    className="min-w-0"
                     initial={{ opacity: 0, x: i % 2 ? 60 : -60 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
