@@ -36,15 +36,15 @@ export function GameCard({ game, className }: { game: GameCardData; className?: 
     >
       {/* A big die rolls in from the corner on hover. */}
       <DieIcon className={cn('pointer-events-none absolute -bottom-6 -right-6 size-28 opacity-10 transition-transform duration-700 ease-out group-hover:-translate-x-3 group-hover:-translate-y-3 group-hover:rotate-[200deg]', a.ink)} />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold capitalize', a.chip)}>
           <DieIcon className="size-4" />
           {game.type}
         </span>
         {game.isInvented && <span className={cn('text-xs font-semibold', a.ink)}>Lunaa original</span>}
       </div>
-      <h3 className={cn('mt-8 text-2xl leading-tight', a.ink)}>{game.name}</h3>
-      <dl className={cn('mt-auto flex gap-4 pt-6 text-sm font-medium', a.ink)}>
+      <h3 className={cn('mt-5 text-2xl leading-tight sm:mt-8', a.ink)}>{game.name}</h3>
+      <dl className={cn('mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-sm font-medium sm:pt-6', a.ink)}>
         <div className="flex items-center gap-1.5">
           <dt className="sr-only">Players</dt>
           <MeepleIcon className="size-4" />

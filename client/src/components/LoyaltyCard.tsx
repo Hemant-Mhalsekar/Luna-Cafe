@@ -79,15 +79,15 @@ export function LoyaltyCard() {
     >
       {/* Holographic sheen that drifts across the card. */}
       <span aria-hidden="true" className="card-sheen pointer-events-none absolute inset-0" />
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-cream/75">Lunaa Café</p>
-          <p className="mt-1 font-display text-3xl font-semibold">Moon Club card</p>
+          <p className="mt-1 whitespace-nowrap font-display text-2xl font-semibold sm:text-3xl">Moon Club card</p>
         </div>
         <button
           type="button"
           onClick={() => setFlipped(true)}
-          className="flex items-center gap-1.5 rounded-full border border-cream/30 px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-cream hover:text-forest-dark"
+          className="flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-cream/30 px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-cream hover:text-forest-dark"
         >
           <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
             <path className="star" fill="currentColor" d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6Z" />

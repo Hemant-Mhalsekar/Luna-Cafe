@@ -67,7 +67,9 @@ export function About() {
         </Reveal>
       </div>
 
-      <Marquee items={['Calm first', 'Everyone plays', 'Made with care', 'Coffee first', 'Then game on?']} className="-rotate-1 bg-forest-dark text-cream" />
+      <div className="overflow-hidden py-2">
+        <Marquee items={['Calm first', 'Everyone plays', 'Made with care', 'Coffee first', 'Then game on?']} className="-rotate-1 bg-forest-dark text-cream" />
+      </div>
 
       <Section tone="sage" wave labelledBy="values-title">
         <Reveal variant="blur">
@@ -137,14 +139,14 @@ export function About() {
         <div className="mt-8 grid gap-3 lg:grid-cols-2">
           {FAQ.map((f, i) => (
             <Reveal key={f.q} delay={0.05 * i} variant={i % 2 ? 'right' : 'left'}>
-            <details className="group rounded-card border border-outline/60 bg-card p-5 shadow-soft transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-lift open:pb-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold [&::-webkit-details-marker]:hidden">
+            <details className="group rounded-card border border-outline/60 bg-card shadow-soft transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 font-display text-lg font-semibold sm:text-xl [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-sage-soft text-lg transition-transform duration-300 group-open:rotate-[225deg] group-open:bg-cta group-open:text-white group-hover:scale-110">
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-forest">{f.a}</p>
+              <p className="px-5 pb-6 text-forest">{f.a}</p>
             </details>
             </Reveal>
           ))}

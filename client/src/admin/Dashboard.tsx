@@ -23,10 +23,10 @@ export function Dashboard() {
   return (
     <>
       <AdminHeader title="Today" subtitle={today ? formatDate(today) : undefined} />
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {stats.map((s) => (
           <li key={s.label}>
-            <Card className="p-5">
+            <Card className="h-full p-4 sm:p-5">
               <p className="text-sm font-semibold text-forest">{s.label}</p>
               <p className="mt-1 font-display text-4xl font-semibold">{s.value ?? '–'}</p>
               {s.to && (

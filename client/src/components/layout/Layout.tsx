@@ -27,7 +27,8 @@ export function Layout() {
         >
           Skip to content
         </a>
-        <div className="flex min-h-dvh flex-col">
+        {/* overflow-x-clip: decorative motion (ribbons, floating pieces) never makes a phone scroll sideways. */}
+        <div className="flex min-h-dvh flex-col overflow-x-clip">
           <Header />
           <ServerWakeBanner />
           <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">

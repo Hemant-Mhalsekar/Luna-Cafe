@@ -12,6 +12,7 @@ import { Card } from '../components/ui/Card';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
 import { useGames } from '../lib/queries';
+import { cn } from '../lib/cn';
 import { GameQuiz } from '../components/GameQuiz';
 import { DIFFICULTY_LABEL, type Game, type GameMood, type GameType } from '../lib/types';
 
@@ -52,6 +53,9 @@ function useFilters() {
 export function Games() {
   const games = useGames();
   const f = useFilters();
+  // Phones and tablets: filters fold away behind a button so the games come first.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const activeCount = [f.q, f.players, f.time, f.type, f.mood].filter(Boolean).length;
   const [selected, setSelected] = useState<Game | null>(null);
 
   const results = useMemo(() => {
@@ -81,7 +85,25 @@ export function Games() {
         </div>
 
         <aside aria-label="Filters" className="lg:sticky lg:top-24 lg:self-start">
-          <Card className="flex flex-col gap-6">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((o) => !o)}
+            aria-expanded={filtersOpen}
+            aria-controls="game-filters"
+            className="flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-outline/60 bg-card px-5 py-3 font-semibold shadow-soft lg:hidden"
+          >
+            <span className="flex items-center gap-2">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              {filtersOpen ? 'Hide filters' : 'Filter games'}
+              {activeCount > 0 && <span className="grid size-6 place-items-center rounded-full bg-cta text-xs text-white">{activeCount}</span>}
+            </span>
+            <svg viewBox="0 0 24 24" className={cn('size-5 transition-transform duration-300', filtersOpen && 'rotate-180')} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <Card id="game-filters" className={cn('flex flex-col gap-6 max-lg:mt-3', !filtersOpen && 'max-lg:hidden')}>
             <Field
               label="Search by name"
               type="search"
@@ -152,7 +174,7 @@ export function Games() {
           )}
 
           {results.length > 0 && (
-            <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
               <AnimatePresence mode="popLayout" initial={false}>
               {results.map((g, i) => (
                 <m.li

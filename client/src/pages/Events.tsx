@@ -48,18 +48,18 @@ export function Events() {
               return (
                 <li key={e._id}>
                   <Enter delay={0.3 + 0.12 * i} variant={i % 2 ? 'right' : 'left'} className="h-full">
-                    <Card className="group flex h-full gap-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+                    <Card className="group flex h-full flex-col gap-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift sm:flex-row sm:gap-5">
                       <m.div
                         initial={{ rotateY: 180, scale: 0.5 }}
                         whileInView={{ rotateY: 0, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ type: 'spring', stiffness: 160, damping: 14, delay: 0.25 + 0.1 * i }}
                         style={{ transformPerspective: 600 }}
-                        className="flex size-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-forest-dark text-cream transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
+                        className="flex h-12 w-fit shrink-0 items-baseline justify-center gap-1.5 self-start rounded-2xl bg-forest-dark px-4 pt-2.5 text-cream transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 sm:size-20 sm:flex-col sm:items-center sm:gap-0 sm:px-0 sm:pt-0"
                         aria-hidden="true"
                       >
-                        <span className="font-display text-3xl font-semibold leading-none">{p.day}</span>
-                        <span className="mt-1 text-sm font-semibold uppercase tracking-wider">{p.month}</span>
+                        <span className="font-display text-2xl font-semibold leading-none sm:text-3xl">{p.day}</span>
+                        <span className="text-sm font-semibold uppercase tracking-wider sm:mt-1">{p.month}</span>
                       </m.div>
                       <div className="flex min-w-0 flex-1 flex-col">
                         <Tag tone={e.type === 'tournament' ? 'terracotta' : 'lavender'} className="self-start">
